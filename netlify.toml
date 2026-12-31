@@ -1,0 +1,29 @@
+[[redirects]]
+  from = "/api/feeds"
+  to = "/.netlify/functions/feeds"
+  status = 200
+
+[[redirects]]
+  from = "/api/fosta-models"
+  to = "/.netlify/functions/fosta-models"
+  status = 200
+
+[[redirects]]
+  from = "/api/fosta-usage"
+  to = "/.netlify/functions/fosta-usage"
+  status = 200
+
+[[redirects]]
+  from = "/api/fosta-chat"
+  to = "/.netlify/functions/fosta-chat"
+  status = 200
+
+[[redirects]]
+  from = "/api/x-read"
+  to = "/.netlify/functions/x-read"
+  status = 200
+
+[[redirects]]
+  from = "/api/x-feed"
+  to = "/.netlify/functions/x-feed"
+  status = 200

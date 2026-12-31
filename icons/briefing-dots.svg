@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 164" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="0" x2="440">
+      <stop stop-color="#5ae5c0" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#5ae5c0" stop-opacity=".22"/>
+      <stop offset=".72" stop-color="#a7ffde" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#69f5cc" stop-opacity=".4"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#mint)" stroke-linecap="round" stroke-dasharray="0 8">
+    <path d="M0 57 C120 -30 145 206 247 88 S375 6 458 46" stroke-width="2.6" opacity="0.95"/>
+    <path d="M0 64 C120 -16 145 203 247 91 S375 16 458 53" stroke-width="2.5" opacity="0.91"/>
+    <path d="M0 71 C120 -2 145 200 247 94 S375 26 458 60" stroke-width="2.5" opacity="0.87"/>
+    <path d="M0 78 C120 12 145 197 247 97 S375 36 458 67" stroke-width="2.4" opacity="0.84"/>
+    <path d="M0 85 C120 26 145 194 247 100 S375 46 458 74" stroke-width="2.3" opacity="0.80"/>
+    <path d="M0 92 C120 40 145 191 247 103 S375 56 458 81" stroke-width="2.3" opacity="0.76"/>
+    <path d="M0 99 C120 54 145 188 247 106 S375 66 458 88" stroke-width="2.2" opacity="0.72"/>
+    <path d="M0 106 C120 68 145 185 247 109 S375 76 458 95" stroke-width="2.1" opacity="0.68"/>
+    <path d="M0 113 C120 82 145 182 247 112 S375 86 458 102" stroke-width="2.1" opacity="0.65"/>
+    <path d="M0 120 C120 96 145 179 247 115 S375 96 458 109" stroke-width="2.0" opacity="0.61"/>
+    <path d="M0 127 C120 110 145 176 247 118 S375 106 458 116" stroke-width="2.0" opacity="0.57"/>
+    <path d="M0 134 C120 124 145 173 247 121 S375 116 458 123" stroke-width="1.9" opacity="0.53"/>
+    <path d="M0 141 C120 138 145 170 247 124 S375 126 458 130" stroke-width="1.8" opacity="0.49"/>
+    <path d="M0 148 C120 152 145 167 247 127 S375 136 458 137" stroke-width="1.8" opacity="0.46"/>
+    <path d="M0 155 C120 166 145 164 247 130 S375 146 458 144" stroke-width="1.7" opacity="0.42"/>
+    <path d="M0 162 C120 180 145 161 247 133 S375 156 458 151" stroke-width="1.6" opacity="0.38"/>
+    <path d="M0 169 C120 194 145 158 247 136 S375 166 458 158" stroke-width="1.6" opacity="0.34"/>
+    <path d="M0 176 C120 208 145 155 247 139 S375 176 458 165" stroke-width="1.5" opacity="0.30"/>
+    <path d="M0 183 C120 222 145 152 247 142 S375 186 458 172" stroke-width="1.4" opacity="0.27"/>
+    <path d="M0 190 C120 236 145 149 247 145 S375 196 458 179" stroke-width="1.4" opacity="0.23"/>
+  </g>
+</svg>

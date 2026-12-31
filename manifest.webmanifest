@@ -1,0 +1,26 @@
+{
+  "name": "AI News — Tin AI & Công nghệ",
+  "short_name": "AI News",
+  "description": "Cập nhật tin tức AI & tiến bộ công nghệ (Claude, Codex, Antigravity, BanXian, X, phần cứng, robotics, khoa học) theo khoảng thời gian tùy chọn.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#047857",
+  "background_color": "#F7F7F5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

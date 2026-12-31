@@ -1,0 +1,17 @@
+# Local user data (history, bookmarks, Q&A threads)
+data/
+
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies & logs
+node_modules/
+*.log
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

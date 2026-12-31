@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="AI News tổng hợp chuyển động mới về AI, bán dẫn, robotics, khoa học và mã nguồn mở theo khung thời gian bạn chọn." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AI News" />
+  <title>AI News: Bản tin AI và Công nghệ</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="shortcut icon" href="./icons/ai-news.ico" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#resultsRegion" class="skip-link">Chuyển thẳng tới nội dung bản tin</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <button type="button" id="toggleDesktopRailBtn" class="icon-btn icon-btn--ghost desktop-rail-toggle" aria-expanded="true" aria-controls="controlsColumn" aria-label="Ẩn hoặc hiện bảng bộ lọc" title="Thu gọn hoặc mở rộng bảng bộ lọc">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+        </button>
+        <img src="./icons/icon-192.png" alt="AI News" class="brand-logo" width="34" height="34" fetchpriority="high" />
+        <div class="brand-text">
+          <span class="brand-title" translate="no">AI News</span>
+        </div>
+      </div>
+
+      <div class="news-nav" role="tablist" aria-label="Chế độ xem bản tin">
+        <button type="button" id="tabBriefingBtn" class="view-tab view-tab--active" role="tab" aria-selected="true" aria-controls="briefingPanel" tabindex="0">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM15 8h2m-2 4h2M7 16h10"/></svg>
+          <span>Bản tin</span>
+        </button>
+        <button type="button" id="tabBookmarksBtn" class="view-tab" role="tab" aria-selected="false" aria-controls="bookmarksPanel" tabindex="-1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg>
+          <span>Đã lưu</span>
+          <span id="bookmarksCountBadge" class="inline-count">0</span>
+        </button>
+        <button type="button" id="tabHistoryBtn" class="view-tab" role="tab" aria-selected="false" aria-controls="historyPanel" tabindex="-1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6m3-4v5l3 2"/></svg>
+          <span>Lịch sử</span>
+          <span id="historyCountBadge" class="inline-count">0</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="apiStatusBtn" class="status-pill" aria-label="Trạng thái nguồn tổng hợp tin" hidden>
+          <span id="apiStatusDot" class="status-dot status-dot--warn" aria-hidden="true"></span>
+          <span id="apiStatusText" class="api-status-full">Chưa có API Key</span>
+          <span class="api-status-short" aria-hidden="true">API</span>
+        </button>
+
+        <button type="button" id="installAppBtn" class="icon-text-btn" aria-label="Cài ứng dụng" title="Hướng dẫn cài lên màn hình chính">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <polyline points="9 10 12 13 15 10"></polyline>
+            <line x1="12" y1="6" x2="12" y2="13"></line>
+          </svg>
+          <span class="btn-label-desktop">Cài ứng dụng</span>
+        </button>
+
+        <button type="button" id="openQaDrawerBtn" class="icon-btn qa-header-btn" aria-expanded="false" aria-controls="qaDrawer" aria-label="Mở tab hỏi đáp Antigravity" title="Tab hỏi đáp Antigravity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="qaHeaderBadge" class="qa-header-badge" hidden>0</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Chuyển giao diện sáng tối" title="Đổi giao diện">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="Mở cài đặt" title="Cài đặt AI News">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="mobileQuickBar" class="mobile-quick-bar">
+      <div class="mobile-quick-meta">
+        <span class="mobile-quick-eyebrow">Bộ lọc hiện tại</span>
+        <span id="mobileFilterSummary" class="mobile-quick-summary"></span>
+      </div>
+      <div class="mobile-quick-actions">
+        <button type="button" id="toggleMobileFiltersBtn" class="quiet-pill-btn" aria-expanded="false" aria-controls="controlsColumn">
+          Bộ lọc
+        </button>
+        <button type="button" id="mobileFetchBtn" class="cta-btn cta-btn--compact">
+          <span>Cập nhật tin</span>
+        </button>
+      </div>
+    </div>
+
+    <aside id="controlsColumn" class="controls-column controls-column--collapsed-mobile" aria-label="Bộ lọc và điều khiển bản tin">
+      <section class="rail-section rail-section--lead">
+        <div class="active-mode-row">
+          <span id="activeModeHint" class="active-mode-hint">Antigravity · Gemini Helium (Medium)</span>
+        </div>
+
+        <div class="lead-action-stack">
+          <button type="button" id="fetchBriefingBtn" class="cta-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Tổng hợp bản tin</span>
+          </button>
+
+          <div id="loadingBanner" class="rail-loading-box" role="status" aria-live="polite" hidden>
+            <div class="rail-loading-head">
+              <div class="spinner rail-loading-spinner" aria-hidden="true"></div>
+              <strong id="loadingTitle" class="rail-loading-title">Đang quét nguồn và tổng hợp bản tin…</strong>
+            </div>
+            <div class="rail-loading-foot">
+              <span class="rail-loading-elapsed">Thời gian: <span id="loadingElapsed">0s</span></span>
+              <button type="button" id="cancelFetchBtn" class="rail-loading-cancel" hidden>Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lead-secondary-actions">
+          <button type="button" id="downloadMarkdownBtn" class="rail-secondary-btn" disabled title="Hãy tổng hợp hoặc mở một bản tin trước khi xuất PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+            <span>Xuất PDF</span>
+          </button>
+          <button type="button" id="previewDemoBtn" class="rail-secondary-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Bản mẫu</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="rail-section rail-section--compact">
+        <h2 class="section-heading">Thời gian</h2>
+
+        <div id="timeframeGroup" class="timeframe-group" role="group" aria-label="Chọn khoảng thời gian"></div>
+
+        <div id="customTimeframePanel" class="custom-tf-panel" hidden>
+          <div class="custom-tf-mode-tabs" role="group" aria-label="Kiểu tùy chỉnh thời gian">
+            <button type="button" id="customTfModeRelativeBtn" class="custom-tf-mode-btn" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Gần đây
+            </button>
+            <button type="button" id="customTfModeRangeBtn" class="custom-tf-mode-btn" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+              Khoảng ngày
+            </button>
+          </div>
+
+          <div id="customTfRelativeRow" class="custom-tf-row custom-tf-row--relative">
+            <div class="tf-stepper">
+              <button type="button" id="customTfDecrease" aria-label="Giảm số lượng"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input id="customTfAmount" name="customTfAmount" aria-label="Số lượng" type="number" inputmode="numeric" autocomplete="off" min="1" max="365" value="5" aria-describedby="customTfError" />
+              <button type="button" id="customTfIncrease" aria-label="Tăng số lượng"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            </div>
+            <div class="tf-unit">
+              <select id="customTfUnit" name="customTfUnit" class="text-input" aria-label="Đơn vị thời gian">
+                <option value="hours">Giờ</option>
+                <option value="days" selected>Ngày</option>
+              </select>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div id="customTfRangeRow" class="custom-tf-row custom-tf-row--range" hidden>
+            <div class="field-group custom-tf-field--inline">
+              <label for="customTfFromDate" class="field-label">Từ ngày</label>
+              <input id="customTfFromDate" name="customTfFromDate" type="date" class="text-input" aria-describedby="customTfError" />
+            </div>
+            <div class="field-group custom-tf-field--inline">
+              <label for="customTfToDate" class="field-label">Đến ngày</label>
+              <input id="customTfToDate" name="customTfToDate" type="date" class="text-input" aria-describedby="customTfError" />
+            </div>
+          </div>
+
+          <div id="customTfPreview" class="custom-tf-preview" role="status"></div>
+          <div id="customTfError" class="custom-tf-error" role="alert" hidden></div>
+        </div>
+
+        <div class="field-group depth-control-wrap">
+          <div class="scan-depth-header">
+            <span class="section-heading">Độ sâu</span>
+            <span id="scanDepthCaption" class="scan-depth-caption">Toàn diện, kèm báo lớn &amp; X</span>
+          </div>
+          <div id="scanDepthGroup" class="scan-depth-group" data-active-index="0" role="group" aria-label="Chọn độ sâu quét tin"></div>
+        </div>
+      </section>
+
+      <section class="rail-section">
+        <div class="rail-section-head">
+          <h2 class="section-heading">Chủ đề theo dõi <span id="topicsCountBadge" class="inline-count" aria-live="polite">0/0</span></h2>
+          <div class="quick-filter-track" role="group" aria-label="Chọn nhanh chủ đề">
+            <button type="button" id="selectAiTopicsBtn" class="quick-filter-btn">Chỉ AI</button>
+            <button type="button" id="selectAllTopicsBtn" class="quick-filter-btn">Tất cả</button>
+            <button type="button" id="clearTopicsBtn" class="quick-filter-btn">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <div id="topicsList" class="topics-list" role="group" aria-label="Danh sách chủ đề"></div>
+
+        <div class="topics-footer">
+          <button type="button" id="toggleAddTopicBtn" aria-controls="addTopicForm" aria-expanded="false" class="text-link-btn text-link-btn--with-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Thêm chủ đề</span>
+          </button>
+          <button type="button" id="resetTopicsBtn" class="text-link-btn text-link-btn--muted">Mặc định</button>
+        </div>
+
+        <form id="addTopicForm" class="inline-add-form" aria-labelledby="addTopicHeading" hidden>
+          <h3 class="section-heading" id="addTopicHeading">Thêm chủ đề</h3>
+          <div class="field-group">
+            <label for="newTopicLabel" class="field-label">Tên chủ đề</label>
+            <input id="newTopicLabel" name="newTopicLabel" type="text" class="text-input" autocomplete="off" placeholder="Ví dụ: Cursor" maxlength="60" />
+          </div>
+          <div class="field-group">
+            <label for="newTopicHint" class="field-label">Từ khóa gợi ý <span>Tùy chọn</span></label>
+            <input id="newTopicHint" name="newTopicHint" type="text" class="text-input" autocomplete="off" placeholder="Ví dụ: Cursor IDE, MCP" maxlength="160" />
+          </div>
+          <div class="inline-form-actions">
+            <button type="button" id="cancelNewTopicBtn" class="text-link-btn text-link-btn--muted">Hủy</button>
+            <button type="submit" id="saveNewTopicBtn" class="primary-btn">Lưu chủ đề</button>
+          </div>
+        </form>
+      </section>
+
+      <details id="sourcePacksDisclosure" class="rail-section rail-disclosure" open>
+        <summary class="rail-disclosure-summary">
+          <span class="section-heading">Gói nguồn tin <span id="sourcePacksCountBadge" class="inline-count">7/7</span></span>
+          <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="rail-disclosure-body">
+          <div class="rail-pack-actions">
+            <div class="quick-filter-track" role="group" aria-label="Chọn nhanh gói nguồn">
+              <button type="button" id="sourcePacksAllBtn" class="quick-filter-btn">Tất cả</button>
+              <button type="button" id="sourcePacksMinimalBtn" class="quick-filter-btn">Cốt lõi</button>
+            </div>
+          </div>
+          <div id="sourcePacksList" class="source-packs-list" role="group" aria-label="Danh sách gói nguồn tin"></div>
+          <div class="cache-bypass-row">
+            <label class="switch-toggle">
+              <input id="bypassFeedCacheToggle" type="checkbox" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Bỏ qua cache 10 phút khi quét</span>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details id="handlesDisclosure" class="rail-section rail-disclosure">
+        <summary class="rail-disclosure-summary">
+          <span class="section-heading">Tài khoản X theo dõi <span id="handlesCountBadge" class="inline-count">0</span></span>
+          <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="rail-disclosure-body">
+          <div class="handles-switch-row">
+            <label class="switch-toggle">
+              <input id="includeHandlesToggle" type="checkbox" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Ưu tiên quét từ các tài khoản X này</span>
+            </label>
+          </div>
+
+          <div id="handlesList" class="handles-list"></div>
+
+          <div class="joined-input-group">
+            <input id="newHandleInput" name="newHandle" type="text" class="text-input" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="done" placeholder="Thêm @handle (ví dụ: @karpathy)…" aria-label="Thêm tài khoản X" maxlength="50" />
+            <button type="button" id="addHandleBtn" class="joined-input-btn">Thêm</button>
+          </div>
+
+          <div class="handles-footer">
+            <span class="muted-hint">Gồm BanXian, OpenAI, Anthropic, Google và kỹ sư AI.</span>
+            <button type="button" id="resetHandlesBtn" class="text-link-btn text-link-btn--muted">Mặc định</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="focusDisclosure" class="rail-section rail-section--last rail-disclosure">
+        <summary class="rail-disclosure-summary">
+          <span class="section-heading">Trọng tâm &amp; Link X ghim</span>
+          <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="rail-disclosure-body">
+          <div class="field-group">
+            <label for="customFocusInput" class="field-label">Từ khóa trọng tâm thêm (tùy chọn)</label>
+            <input id="customFocusInput" name="customFocus" type="text" class="text-input" autocomplete="off" placeholder="Ví dụ: MCP, lượng tử, chip TSMC, robot…" maxlength="180" />
+          </div>
+
+          <div class="field-group focus-input-wrap">
+            <label for="pinnedXInput" class="field-label">Link bài viết X ghim vào bản tin (mỗi dòng 1 URL)</label>
+            <textarea id="pinnedXInput" name="pinnedXUrls" class="text-input text-textarea" rows="2" spellcheck="false" placeholder="https://x.com/OpenAI/status/…"></textarea>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <div
+      id="leftRailResizer"
+      class="panel-resizer panel-resizer--left"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Điều chỉnh độ rộng bảng bộ lọc bên trái (nhấp đúp để đặt lại)"
+      aria-controls="controlsColumn"
+      aria-valuemin="320"
+      aria-valuemax="540"
+      aria-valuenow="344"
+      tabindex="0"
+      title="Kéo để chỉnh độ rộng · Nhấp đúp để đặt lại"
+    ></div>
+
+    <section id="resultsRegion" class="results-column" tabindex="-1" aria-label="Nội dung bản tin và lịch sử">
+      <div id="errorBanner" class="status-banner status-banner--error" role="alert" hidden>
+        <div class="status-banner-main">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="errorText"></span>
+        </div>
+        <div class="status-banner-actions">
+          <button type="button" class="text-link-btn" data-error-action="settings">Mở cài đặt</button>
+          <button type="button" class="icon-btn icon-btn--ghost" data-error-action="dismiss" aria-label="Đóng thông báo lỗi" title="Đóng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="briefingPanel" class="reading-sheet" role="tabpanel" aria-labelledby="tabBriefingBtn">
+        <div id="emptyState" class="empty-state">
+          <section class="portal-hero portal-hero--empty" aria-label="Giới thiệu AI News">
+            <div class="portal-hero-copy">
+              <span class="portal-hero-kicker">Bản tin cá nhân</span>
+              <h1 class="sheet-headline">Tin AI và công nghệ theo chủ đề bạn chọn</h1>
+              <p class="empty-desc">
+                Chọn chủ đề và khoảng thời gian trong bộ lọc để tạo bản tin tiếng Việt. Bạn có thể xem nguồn, đặt câu hỏi và xuất PDF.
+              </p>
+              <div class="portal-hero-actions">
+                <button type="button" id="emptyFetchBtn" class="hero-pill-btn hero-pill-btn--primary">
+                  <span>Tổng hợp bản tin</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" id="emptyDemoBtn" class="hero-pill-btn hero-pill-btn--ghost">
+                  <span>Xem bản mẫu</span>
+                </button>
+              </div>
+            </div>
+            <div class="portal-hero-visual" aria-hidden="true">
+              <svg class="portal-radar-svg" viewBox="0 0 380 260" fill="none">
+                <defs>
+                  <radialGradient id="heroGlow" cx="62%" cy="46%" r="60%">
+                    <stop offset="0%" stop-color="#34D399" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#093F36" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="380" height="260" fill="url(#heroGlow)" />
+                <circle cx="235" cy="130" r="96" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+                <circle cx="235" cy="130" r="64" stroke="#34D399" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 5" />
+                <circle cx="235" cy="130" r="32" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2" />
+                <rect x="44" y="48" width="166" height="106" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18" />
+                <rect x="60" y="66" width="54" height="8" rx="4" fill="#34D399" />
+                <rect x="60" y="84" width="130" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.88" />
+                <rect x="60" y="102" width="108" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.35" />
+                <rect x="60" y="116" width="88" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.24" />
+                <rect x="148" y="138" width="184" height="76" rx="12" fill="#062923" fill-opacity="0.82" stroke="#34D399" stroke-opacity="0.35" />
+                <circle cx="170" cy="164" r="6" fill="#34D399" />
+                <rect x="186" y="159" width="112" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.86" />
+                <rect x="164" y="181" width="146" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.32" />
+                <rect x="164" y="195" width="96" height="7" rx="3.5" fill="#34D399" fill-opacity="0.55" />
+                <circle cx="288" cy="74" r="5" fill="#34D399" />
+                <circle cx="288" cy="74" r="12" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2" />
+              </svg>
+            </div>
+          </section>
+
+          <div class="empty-pillars" aria-label="Điểm nổi bật của AI News">
+            <div class="empty-pillar-card">
+              <span class="empty-pillar-num">01</span>
+              <h2 class="empty-pillar-title">Chọn nguồn tin</h2>
+              <p class="empty-pillar-desc">Theo dõi các phòng nghiên cứu AI, GitHub, arXiv, mạng xã hội và báo công nghệ Việt Nam.</p>
+            </div>
+            <div class="empty-pillar-card">
+              <span class="empty-pillar-num">02</span>
+              <h2 class="empty-pillar-title">Hỏi về từng tin</h2>
+              <p class="empty-pillar-desc">Chọn “Hỏi Antigravity” bên dưới mỗi tin để tìm hiểu thêm về nội dung bạn quan tâm.</p>
+            </div>
+            <div class="empty-pillar-card">
+              <span class="empty-pillar-num">03</span>
+              <h2 class="empty-pillar-title">Lưu và đọc lại</h2>
+              <p class="empty-pillar-desc">Lưu từng tin, tìm lại bản tin trong lịch sử hoặc xuất PDF kèm phần hỏi đáp.</p>
+            </div>
+          </div>
+        </div>
+
+        <article id="briefingView" class="briefing-view" hidden>
+          <header class="article-masthead portal-hero portal-hero--briefing">
+            <div class="portal-hero-copy">
+              <div class="issue-date"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span id="briefingHeroKicker"></span></div>
+              <h1 id="briefingTitle" class="sheet-headline">Bản tin tổng hợp AI và công nghệ</h1>
+              <p id="briefingLeadDeck" class="portal-hero-lead" hidden></p>
+            </div>
+          </header>
+
+          <section id="briefingHighlights" class="highlights-strip" aria-label="Tin nổi bật" hidden>
+            <div class="portal-section-head">
+              <h2 class="portal-section-title">Tin nổi bật</h2>
+              <span id="briefingHighlightsCount" class="portal-section-meta">0 tin có ảnh</span>
+            </div>
+            <div id="briefingHighlightsGrid" class="highlights-grid"></div>
+          </section>
+
+          <section id="briefingIndex" class="briefing-index" aria-label="Mục lục và phân bổ nguồn" hidden>
+            <div class="briefing-index-bar">
+              <div class="briefing-index-tabs" role="tablist" aria-label="Điều hướng nhanh bản tin">
+                <button type="button" id="briefingIndexTabToc" class="briefing-index-tab" role="tab" aria-selected="true" aria-controls="briefingToc">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg><span>Mục lục</span>
+                  <span id="briefingIndexTocCount" class="briefing-index-count">0</span>
+                </button>
+                <button type="button" id="briefingIndexTabSources" class="briefing-index-tab" role="tab" aria-selected="false" aria-controls="briefingSourceStats">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-6m5 6V7"/></svg><span><span class="index-source-prefix">Phân bổ </span>nguồn</span>
+                  <span id="briefingIndexSourcesCount" class="briefing-index-count">0</span>
+                </button>
+              </div>
+              <button type="button" id="briefingIndexToggleBtn" class="briefing-index-toggle" aria-expanded="false" aria-controls="briefingIndexBody">
+                <span id="briefingIndexToggleLabel">Mở rộng</span>
+                <svg class="details-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="briefingIndexBody" class="briefing-index-body" hidden>
+              <nav id="briefingToc" class="briefing-toc-list" role="tabpanel" aria-labelledby="briefingIndexTabToc" aria-label="Mục lục bản tin"></nav>
+              <div id="briefingSourceStats" class="briefing-source-list" role="tabpanel" aria-labelledby="briefingIndexTabSources" hidden></div>
+            </div>
+          </section>
+
+          <div id="briefingGallery" class="briefing-gallery" hidden></div>
+
+          <div id="briefingBody" class="markdown-body"></div>
+
+          <details id="sourcesSection" class="briefing-details" open>
+            <summary class="details-summary">
+              <span>Nguồn đối chiếu (<span id="sourcesCount">0</span>)</span>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="panel-filter-row">
+              <input id="sourcesFilterInput" type="search" class="text-input panel-search-input" autocomplete="off" placeholder="Lọc nguồn theo tiêu đề hoặc tên miền…" aria-label="Lọc danh sách nguồn đối chiếu" />
+            </div>
+            <div id="sourcesList" class="sources-index"></div>
+          </details>
+
+          <details id="queriesSection" class="briefing-details">
+            <summary class="details-summary">
+              <span>Truy vấn tìm kiếm đã chạy</span>
+              <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <ul id="queriesList" class="queries-list"></ul>
+          </details>
+
+          <footer id="briefingFooterBand" class="portal-footer-band">
+            <div class="portal-footer-brand">
+              <strong class="portal-footer-wordmark" translate="no">AI NEWS</strong>
+              <p id="briefingFooterMeta" class="portal-footer-desc">Bản tin tổng hợp có đối chiếu nguồn · Lưu cục bộ an toàn trên máy.</p>
+            </div>
+            <div class="portal-footer-actions">
+              <button type="button" id="footerExportPdfBtn" class="hero-pill-btn hero-pill-btn--primary">
+                <span>Xuất báo PDF</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" id="footerRefreshBtn" class="hero-pill-btn hero-pill-btn--ghost">
+                <span>Quét bản tin mới</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <div id="bookmarksPanel" class="reading-sheet" role="tabpanel" aria-labelledby="tabBookmarksBtn" hidden>
+        <div class="sheet-section-head">
+          <h2 class="section-heading">Tin đã lưu</h2>
+          <button type="button" id="clearBookmarksBtn" class="text-link-btn text-link-btn--danger">
+            Xóa tất cả
+          </button>
+        </div>
+        <div class="panel-filter-row">
+          <input id="bookmarksFilterInput" type="search" class="text-input panel-search-input" autocomplete="off" placeholder="Tìm trong các mẩu tin đã lưu…" aria-label="Lọc mẩu tin đã lưu" />
+        </div>
+        <div id="bookmarksList" class="bookmarks-list"></div>
+      </div>
+
+      <div id="historyPanel" class="reading-sheet" role="tabpanel" aria-labelledby="tabHistoryBtn" hidden>
+        <div class="sheet-section-head">
+          <h2 class="section-heading">Lịch sử bản tin</h2>
+          <button type="button" id="clearHistoryBtn" class="text-link-btn text-link-btn--danger">
+            Xóa tất cả
+          </button>
+        </div>
+        <div class="panel-filter-row">
+          <input id="historyFilterInput" type="search" class="text-input panel-search-input" autocomplete="off" placeholder="Tìm bản tin, nguồn, hỏi đáp…" aria-label="Lọc lịch sử bản tin" />
+        </div>
+        <div id="historySearchMeta" class="history-search-meta" hidden></div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="qaDrawerBackdrop" class="qa-drawer-backdrop" hidden></div>
+
+  <aside id="qaDrawer" class="qa-drawer" role="complementary" aria-label="Tab hỏi đáp sâu cùng Antigravity" hidden>
+    <div
+      id="qaDrawerResizer"
+      class="panel-resizer panel-resizer--right"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Điều chỉnh độ rộng tab hỏi đáp Antigravity bên phải (nhấp đúp để đặt lại)"
+      aria-controls="qaDrawer"
+      aria-valuemin="320"
+      aria-valuemax="760"
+      aria-valuenow="420"
+      tabindex="0"
+      title="Kéo để chỉnh độ rộng · Nhấp đúp để đặt lại"
+    ></div>
+    <div class="qa-drawer-head">
+      <div class="qa-drawer-head-left">
+        <span class="qa-drawer-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"></path>
+            <path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z"></path>
+          </svg>
+        </span>
+        <h2 class="qa-drawer-title">Hỏi đáp Antigravity</h2>
+      </div>
+      <div class="qa-drawer-head-right">
+        <div class="qa-subtabs" role="tablist" aria-label="Chế độ xem hỏi đáp">
+          <button type="button" id="qaSubTabChatBtn" class="qa-subtab qa-subtab--active" role="tab" aria-selected="true" aria-controls="qaChatPane">
+            Đang chat
+          </button>
+          <button type="button" id="qaSubTabListBtn" class="qa-subtab" role="tab" aria-selected="false" aria-controls="qaListPane">
+            <span>Danh sách</span>
+            <span id="qaListCountBadge" class="qa-subtab-count">0</span>
+          </button>
+        </div>
+        <button type="button" id="closeQaDrawerBtn" class="icon-btn icon-btn--ghost qa-close-btn" aria-label="Đóng tab hỏi đáp" title="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="qaChatPane" class="qa-pane" role="tabpanel" aria-labelledby="qaSubTabChatBtn">
+      <div id="qaContextBanner" class="qa-context-banner qa-context-banner--clickable" hidden>
+        <div id="qaContextStory" class="qa-context-story" tabindex="0" role="link">
+          <div id="qaContextThumbWrap" class="qa-context-thumb-wrap" hidden>
+            <img id="qaContextThumb" class="qa-context-thumb" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="qa-context-copy">
+            <strong id="qaContextTitle" class="qa-context-title"></strong>
+            <p id="qaContextExcerpt" class="qa-context-excerpt" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="qaChatScroll" class="qa-chat-scroll">
+        <div id="qaEmptyStoryPrompt" class="qa-empty-prompt">
+          <p class="qa-empty-title">Chọn một mẩu tin để bắt đầu hỏi đáp</p>
+          <p class="qa-empty-desc">Rê chuột hoặc chạm vào bất kỳ tin nào trong bản tin rồi bấm <strong>Hỏi Antigravity</strong> — mỗi mẩu tin sẽ có một đoạn chat riêng và tự động đặt tên ngắn gọn để tìm lại sau này.</p>
+          <button type="button" id="qaEmptyOpenListBtn" class="rail-secondary-btn" hidden>Xem các đoạn chat đã lưu</button>
+        </div>
+
+        <div id="qaStoryPreviewCard" class="qa-story-preview" hidden>
+          <p id="qaStoryPreviewText" class="qa-story-preview-text"></p>
+          <div id="qaQuickChips" class="story-ask-suggestions"></div>
+        </div>
+
+        <div id="qaMessagesList" class="qa-messages-list" hidden></div>
+        <div id="qaArticleNote" class="story-ask-article-note" hidden></div>
+        <div id="qaStreamingBubble" class="qa-streaming-bubble" hidden></div>
+        <div id="qaLoadingRow" class="story-ask-loading" hidden>
+          <span class="story-ask-spinner" aria-hidden="true"></span>
+          <span id="qaLoadingText">Đang gửi câu hỏi tới Antigravity…</span>
+        </div>
+        <div id="qaErrorBox" class="story-ask-error" role="alert" hidden></div>
+      </div>
+
+      <form id="qaComposerForm" class="qa-composer" hidden>
+        <div id="qaArticleOptRow" class="story-ask-article-opt" hidden aria-hidden="true">
+          <label>
+            <input id="qaFullArticleToggle" type="checkbox" class="story-ask-fullarticle-toggle" checked />
+            <span>Tự động đọc trọn bài gốc</span>
+          </label>
+        </div>
+        <div class="qa-composer-row">
+          <input id="qaInput" type="text" class="text-input qa-input" autocomplete="off" maxlength="1000" placeholder="Nhập câu hỏi khám phá sâu cùng Antigravity…" aria-label="Câu hỏi khám phá thêm về mẩu tin này" />
+          <button type="submit" id="qaSubmitBtn" class="story-ask-submit qa-submit-btn">Gửi</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="qaListPane" class="qa-pane qa-list-pane" role="tabpanel" aria-labelledby="qaSubTabListBtn" hidden>
+      <div class="qa-list-search-wrap">
+        <input id="qaThreadsSearchInput" type="search" class="text-input panel-search-input qa-list-search-input" autocomplete="off" placeholder="Tìm đoạn chat theo tên tin, chuyên mục hoặc nội dung…" aria-label="Tìm trong danh sách đoạn chat hỏi đáp" />
+      </div>
+      <div id="qaThreadsListMeta" class="qa-list-meta"></div>
+      <div id="qaThreadsList" class="qa-threads-list"></div>
+    </div>
+  </aside>
+
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" hidden>
+    <div class="modal-card">
+      <div class="sheet-grabber" aria-hidden="true"><span class="sheet-grabber-bar"></span></div>
+      <div class="modal-header">
+        <h2 id="settingsModalTitle" class="modal-title">Cài đặt AI News</h2>
+        <button type="button" id="closeSettingsBtn" class="icon-btn icon-btn--ghost" aria-label="Đóng cài đặt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div id="settingsStatusMsg" class="info-callout" hidden></div>
+
+        <div id="antigravityEngineCard" class="engine-status-card">
+          <div class="engine-status-top">
+            <strong>Antigravity · Gemini Helium (Medium)</strong>
+            <span id="agyAvailabilityBadge" class="mode-note">Đang kiểm tra…</span>
+          </div>
+          <p class="engine-status-desc">
+            AI News mặc định quét tin và hỏi đáp hoàn toàn bằng Antigravity trên máy (model Gemini Helium Medium), không cần nhập API Key. Yêu cầu máy đã cài và đăng nhập Antigravity.
+          </p>
+        </div>
+
+        <details id="xAdvancedSettingsBox" class="guide-box">
+          <summary class="guide-summary">
+            <span>Tùy chọn đọc X nâng cao (không bắt buộc)</span>
+            <svg class="details-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="x-settings-advanced-body">
+            <p class="guide-note">Mặc định AI News đã đọc trực tiếp bài X qua fxtwitter/vxtwitter, luồng HN và chỉ mục công khai. Bạn chỉ cần điền thêm bên dưới nếu có X API v2 Bearer Token hoặc RSS Bridge riêng.</p>
+            <div class="field-group">
+              <label for="xBearerTokenInput" class="field-label">X API v2 Bearer Token (tùy chọn, lưu cục bộ)</label>
+              <div class="joined-input-group">
+                <input id="xBearerTokenInput" name="xBearerToken" type="password" class="text-input" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="AAAA…" />
+                <button type="button" id="toggleXBearerBtn" class="joined-input-btn">Hiện</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="xRssBridgeUrlInput" class="field-label">Custom RSS Bridge URL cho X (chỉ HTTPS)</label>
+              <input id="xRssBridgeUrlInput" name="xRssBridgeUrl" type="url" class="text-input" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="https://rsshub.app/twitter/user/{handle}" />
+            </div>
+          </div>
+        </details>
+
+        <details id="dataBackupBox" class="guide-box" open>
+          <summary class="guide-summary">Kho dữ liệu cục bộ &amp; Sao lưu JSON</summary>
+          <div class="x-settings-advanced-body">
+            <p id="localStoreStatusText" class="guide-note">Đang dùng bộ nhớ trình duyệt (localStorage). Khi mở qua máy chủ nội bộ, bản tin, mẩu tin đã lưu và hỏi đáp Antigravity sẽ tự động đồng bộ xuống tệp JSON cục bộ (không chứa API Key).</p>
+            <div class="data-backup-actions">
+              <button type="button" id="exportStoreBtn" class="rail-secondary-btn">Xuất sao lưu JSON</button>
+              <button type="button" id="importStoreBtn" class="rail-secondary-btn">Nhập sao lưu JSON</button>
+              <input id="importStoreFileInput" type="file" accept=".json,application/json" hidden />
+            </div>
+          </div>
+        </details>
+
+        <div class="modal-footer">
+          <button type="submit" id="saveSettingsBtn" class="cta-btn">Lưu cài đặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden>
+    <div class="modal-card">
+      <div class="sheet-grabber" aria-hidden="true"><span class="sheet-grabber-bar"></span></div>
+      <div class="modal-header">
+        <h2 id="installModalTitle" class="modal-title">Đưa AI News ra màn hình chính</h2>
+        <button type="button" id="closeInstallBtn" class="icon-btn icon-btn--ghost" aria-label="Đóng hướng dẫn cài đặt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body install-guide-body">
+        <button type="button" id="installPromptTriggerBtn" class="cta-btn" hidden>
+          Cài đặt ngay lên thiết bị này
+        </button>
+
+        <div class="guide-section">
+          <h3>Trên máy tính Windows (Chrome hoặc Edge)</h3>
+          <ol class="guide-steps">
+            <li>Mở AI News trên trình duyệt Chrome hoặc Microsoft Edge.</li>
+            <li>Bấm biểu tượng cài đặt ở bên phải thanh địa chỉ, hoặc mở menu trình duyệt rồi chọn <strong>Cài đặt AI News</strong>.</li>
+            <li>Ghim biểu tượng <strong>AI News</strong> ra Desktop hoặc Taskbar để mở nhanh như ứng dụng riêng.</li>
+          </ol>
+        </div>
+
+        <div class="guide-section">
+          <h3>Trên điện thoại (iPhone hoặc Android)</h3>
+          <p class="guide-note">
+            Để cài ra màn hình chính điện thoại, hãy tải thư mục ứng dụng lên một host HTTPS miễn phí (ví dụ kéo thả lên <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">Netlify Drop</a>), sau đó:
+          </p>
+          <ol class="guide-steps">
+            <li><strong>iPhone (Safari):</strong> Mở link HTTPS, bấm <strong>Chia sẻ (Share)</strong> và chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+            <li><strong>Android (Chrome):</strong> Mở link HTTPS, mở menu trình duyệt và chọn <strong>Cài đặt ứng dụng</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

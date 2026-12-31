@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0F1915" />
+  <g stroke="#243C32" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90" />
+    <line x1="0" y1="180" x2="800" y2="180" />
+    <line x1="0" y1="270" x2="800" y2="270" />
+    <line x1="0" y1="360" x2="800" y2="360" />
+    <line x1="160" y1="0" x2="160" y2="450" />
+    <line x1="320" y1="0" x2="320" y2="450" />
+    <line x1="480" y1="0" x2="480" y2="450" />
+    <line x1="640" y1="0" x2="640" y2="450" />
+  </g>
+  <path d="M180 225 C 260 225, 290 135, 400 135 C 510 135, 540 225, 620 225" stroke="#32CF94" stroke-width="2.5" stroke-opacity="0.7" />
+  <path d="M180 225 C 260 225, 290 315, 400 315 C 510 315, 540 225, 620 225" stroke="#32CF94" stroke-width="2.5" stroke-opacity="0.45" />
+  <line x1="180" y1="225" x2="620" y2="225" stroke="#32CF94" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="86" y="180" width="144" height="90" rx="12" fill="#132E23" stroke="#32CF94" stroke-width="1.8" />
+  <text x="158" y="218" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Claude Code</text>
+  <text x="158" y="242" text-anchor="middle" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="12">Reasoning &amp; Edit</text>
+  <rect x="328" y="90" width="144" height="90" rx="12" fill="#16241E" stroke="#5C7A6D" stroke-width="1.6" />
+  <text x="400" y="128" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Codex Cloud</text>
+  <text x="400" y="152" text-anchor="middle" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="12">Sandbox &amp; UI Test</text>
+  <rect x="328" y="270" width="144" height="90" rx="12" fill="#16241E" stroke="#5C7A6D" stroke-width="1.6" />
+  <text x="400" y="308" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">MCP Tools</text>
+  <text x="400" y="332" text-anchor="middle" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="12">Context &amp; Hooks</text>
+  <rect x="570" y="180" width="144" height="90" rx="12" fill="#132E23" stroke="#32CF94" stroke-width="1.8" />
+  <text x="642" y="218" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Antigravity</text>
+  <text x="642" y="242" text-anchor="middle" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="12">Orchestrator</text>
+  <circle cx="400" cy="225" r="14" fill="#32CF94" />
+  <circle cx="400" cy="225" r="26" stroke="#32CF94" stroke-opacity="0.35" stroke-width="1.5" />
+</svg>

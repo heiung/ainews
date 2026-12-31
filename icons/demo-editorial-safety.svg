@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0F1915" />
+  <g stroke="#243C32" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90" />
+    <line x1="0" y1="180" x2="800" y2="180" />
+    <line x1="0" y1="270" x2="800" y2="270" />
+    <line x1="0" y1="360" x2="800" y2="360" />
+    <line x1="160" y1="0" x2="160" y2="450" />
+    <line x1="320" y1="0" x2="320" y2="450" />
+    <line x1="480" y1="0" x2="480" y2="450" />
+    <line x1="640" y1="0" x2="640" y2="450" />
+  </g>
+  <circle cx="400" cy="215" r="118" stroke="#32CF94" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6" />
+  <path d="M400 105L496 146V218C496 280 452 330 400 352C348 330 304 280 304 218V146L400 105Z" fill="#132E23" stroke="#32CF94" stroke-width="2.2" />
+  <path d="M400 132L470 162V216C470 264 438 302 400 321C362 302 330 264 330 216V162L400 132Z" fill="#16241E" stroke="#5C7A6D" stroke-width="1.4" />
+  <rect x="374" y="206" width="52" height="42" rx="8" fill="#132E23" stroke="#32CF94" stroke-width="2" />
+  <path d="M386 206V190C386 182.268 392.268 176 400 176C407.732 176 414 182.268 414 190V206" stroke="#32CF94" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="400" cy="227" r="5" fill="#32CF94" />
+  <text x="155" y="185" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">ML-KEM</text>
+  <rect x="115" y="198" width="110" height="36" rx="8" fill="#16241E" stroke="#5C7A6D" stroke-width="1.4" />
+  <text x="170" y="221" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="13">Alignment</text>
+  <text x="645" y="185" text-anchor="end" fill="#9FB3A9" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">ML-DSA</text>
+  <rect x="575" y="198" width="110" height="36" rx="8" fill="#16241E" stroke="#5C7A6D" stroke-width="1.4" />
+  <text x="630" y="221" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="13">Post-Quantum</text>
+  <text x="400" y="408" text-anchor="middle" fill="#EDF4F0" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Anthropic Safety &amp; Post-Quantum Cryptography</text>
+</svg>
