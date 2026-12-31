@@ -1,11 +1,13 @@
 param(
   [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'AINews'),
   [int]$Port = 3077,
+  [string]$NodePath = '',
   [switch]$SkipShortcuts,
   [switch]$NoLaunch
 )
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $projectDir = $PSScriptRoot
@@ -13,18 +15,34 @@ $desktopSrc = Join-Path $projectDir 'desktop'
 $icoSrc = Join-Path $projectDir 'icons\ai-news.ico'
 $binDir = Join-Path $InstallDir 'bin'
 
+function Test-Node20Plus {
+  param([string]$Path)
+  if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return $false }
+  try {
+    $majorRaw = & $Path -p "process.versions.node.split('.')[0]" 2>$null
+    if ($LASTEXITCODE -ne 0) { return $false }
+    $major = 0
+    if ([int]::TryParse(([string]$majorRaw).Trim(), [ref]$major)) {
+      return ($major -ge 20)
+    }
+    return $false
+  } catch {
+    return $false
+  }
+}
+
 function Find-NodeExecutable {
   $cmd = Get-Command node.exe -ErrorAction SilentlyContinue
-  if ($cmd -and $cmd.Source -and (Test-Path -LiteralPath $cmd.Source)) {
-    return $cmd.Source
-  }
   $candidates = @(
+    $NodePath,
+    (Join-Path $InstallDir 'node\node.exe'),
+    $(if ($cmd -and $cmd.Source) { $cmd.Source } else { $null }),
     'C:\Program Files\nodejs\node.exe',
     'C:\Program Files (x86)\nodejs\node.exe',
     'D:\node.js\node.exe'
-  )
+  ) | Where-Object { $_ }
   foreach ($c in $candidates) {
-    if (Test-Path -LiteralPath $c) { return $c }
+    if (Test-Node20Plus -Path $c) { return $c }
   }
   return $null
 }

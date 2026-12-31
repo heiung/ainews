@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$appRoot = Join-Path $env:LOCALAPPDATA 'AINews'
+$appRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path $env:LOCALAPPDATA 'AINews' }
 $binDir = Join-Path $appRoot 'bin'
 $dataDir = Join-Path $appRoot 'WebView2Data'
 $cfgPath = Join-Path $appRoot 'app-config.json'
@@ -20,9 +20,12 @@ $appId = if ($cfg.appId) { [string]$cfg.appId } else { 'AINews.DesktopApp' }
 $appName = if ($cfg.appName) { [string]$cfg.appName } else { 'AI News' }
 $projectDir = [string]$cfg.projectDir
 $port = if ($cfg.port) { [int]$cfg.port } else { 3077 }
+$portableNode = Join-Path $appRoot 'node\node.exe'
 $nodeCmd = Get-Command node.exe -ErrorAction SilentlyContinue
 $nodePath = if ($cfg.nodePath -and (Test-Path -LiteralPath $cfg.nodePath)) {
   [string]$cfg.nodePath
+} elseif (Test-Path -LiteralPath $portableNode) {
+  $portableNode
 } elseif ($nodeCmd -and $nodeCmd.Source -and (Test-Path -LiteralPath $nodeCmd.Source)) {
   [string]$nodeCmd.Source
 } elseif (Test-Path -LiteralPath 'C:\Program Files\nodejs\node.exe') {

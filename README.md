@@ -9,41 +9,39 @@
 - **Lưu trữ cục bộ & sao lưu JSON:** Toàn bộ lịch sử bản tin, mẩu tin đã lưu và ghi chú hỏi đáp được đồng bộ tại `data/store.json` (tuyệt đối không lưu API key hay token), kèm nút **Xuất / Nhập sao lưu JSON**.
 - **Giao diện hiện đại & tùy chỉnh linh hoạt:** Chế độ sáng/tối, kéo chỉnh độ rộng 2 thanh bên, hỗ trợ cả Desktop Windows (WebView2 native) lẫn mobile PWA.
 
-## Yêu cầu trên máy tính mới
-- **Git** (`git`)
-- **Node.js v20+** (không cần chạy `npm install` — chỉ dùng thư viện có sẵn của Node.js)
-- **Antigravity** đã cài và đăng nhập trên máy (`agy` / `agy.exe`) để tổng hợp tin và dùng **Hỏi đáp Antigravity**
-
-## 1. Cài thành App Desktop trên Windows (khuyên dùng)
-Mở **PowerShell** và chạy lệnh:
+## 1. Cài thành App Desktop trên Windows — chỉ 1 lệnh (không cần cài Git hay Node.js)
+Mở **PowerShell** và dán lệnh duy nhất này:
 
 ```powershell
-git clone https://github.com/heiung/ainews.git "$env:USERPROFILE\AINews"; cd "$env:USERPROFILE\AINews"; powershell -ExecutionPolicy Bypass -File .\install_windows_app.ps1
+irm https://raw.githubusercontent.com/heiung/ainews/main/setup.ps1 | iex
 ```
 
-Script sẽ tự động:
-1. Tải thư viện runtime `Microsoft.Web.WebView2` chính thức từ NuGet vào `%LOCALAPPDATA%\AINews\bin`.
-2. Cài host desktop (`AINewsHost.ps1`, launcher ẩn cửa sổ console `AINewsLauncher.vbs`, icon `AI News`).
-3. Tạo shortcut **AI News** trên **Desktop** & **Start Menu** và đăng ký mục gỡ cài đặt trong **Installed Apps**.
+Lệnh sẽ tự động:
+1. Tải mã nguồn mới nhất từ GitHub (không cần cài Git).
+2. Tự tải **Node.js v22 LTS portable** (có kiểm tra SHA-256) vào `%LOCALAPPDATA%\AINews\node` nếu máy chưa có Node.js v20+.
+3. Tải thư viện `Microsoft.Web.WebView2` chính thức từ NuGet vào `%LOCALAPPDATA%\AINews\bin`.
+4. Tạo shortcut **AI News** có logo trên **Desktop** & **Start Menu**, đăng ký mục gỡ cài đặt trong **Installed Apps**, và tự mở ứng dụng.
 
-> Nếu bạn chưa có Antigravity trên máy mới, hãy cài và đăng nhập trước khi bấm tổng hợp tin.
+> **Cập nhật phiên bản mới:** chạy lại đúng lệnh trên — toàn bộ lịch sử, mẩu tin đã lưu và ghi chú hỏi đáp trong `data/` đều được giữ nguyên.
+>
+> **Lưu ý:** chỉ cần máy đã cài và đăng nhập **Antigravity** để tổng hợp tin và dùng **Hỏi đáp Antigravity**.
 
-## 2. Chạy nhanh qua trình duyệt (Windows / macOS / Linux)
+## 2. Cách cài dành cho nhà phát triển (dùng Git)
+```powershell
+git clone https://github.com/heiung/ainews.git "$env:USERPROFILE\AINews"
+cd "$env:USERPROFILE\AINews"
+powershell -ExecutionPolicy Bypass -File .\install_windows_app.ps1
+```
+
+Hoặc chạy nhanh qua trình duyệt (Windows / macOS / Linux, yêu cầu Node.js v20+):
 ```bash
 git clone https://github.com/heiung/ainews.git
 cd ainews
 node preview_server.mjs
 ```
-Sau đó mở `http://127.0.0.1:3077` trên Chrome hoặc Microsoft Edge.
+Sau đó mở `http://127.0.0.1:3077`.
 
-Trên Windows, có thể chạy `node launch_app.mjs` hoặc nhấn đúp `AI News.bat` để mở dạng cửa sổ ứng dụng riêng.
-
-## 3. Cập nhật phiên bản mới
-```powershell
-cd "$env:USERPROFILE\AINews"; git pull
-```
-
-## 4. Chuyển dữ liệu cũ sang máy mới
+## 3. Chuyển dữ liệu cũ sang máy mới
 Dữ liệu cá nhân (`data/store.json`) được loại trừ khỏi Git qua `.gitignore` để bảo mật. Để chuyển lịch sử, mẩu tin đã lưu và các đoạn chat hỏi đáp:
 1. Trên máy cũ: mở **Cài đặt → Kho dữ liệu cục bộ & Sao lưu JSON → Xuất sao lưu JSON**.
 2. Trên máy mới: mở **Cài đặt → Nhập sao lưu JSON** và chọn tệp vừa xuất.
